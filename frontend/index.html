@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elderly Help Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤝 Elderly Help Platform</h1>
+            <p>Connecting elderly people with nearby helpers</p>
+        </header>
+        
+        <div class="auth-section" id="authSection">
+            <div class="auth-toggle">
+                <button class="auth-btn active" id="signinBtn">Sign In</button>
+                <button class="auth-btn" id="signupBtn">Sign Up</button>
+            </div>
+            
+            <form id="signinForm" class="auth-form">
+                <h2>Sign In</h2>
+                <div class="form-group">
+                    <label for="signinEmail">Email:</label>
+                    <input type="email" id="signinEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signinPassword">Password:</label>
+                    <input type="password" id="signinPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            
+            <form id="signupForm" class="auth-form hidden">
+                <h2>Sign Up</h2>
+                <div class="form-group">
+                    <label for="signupName">Name:</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">I am:</label>
+                    <select id="userRole" required>
+                        <option value="">Select your role</option>
+                        <option value="elder">Elderly person seeking help</option>
+                        <option value="helper">Helper willing to assist</option>
+                    </select>
+                </div>
+                <div class="location-section">
+                    <p>📍 We need your location to connect you with nearby people</p>
+                    <button type="button" id="getLocationBtn" class="location-btn">Get My Location</button>
+                    <div id="locationStatus"></div>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+        </div>
+        
+        <!-- Elder Dashboard -->
+        <div class="dashboard elder-dashboard hidden" id="elderDashboard">
+            <div class="dashboard-header">
+                <h2>🧓 Elder Dashboard</h2>
+                <button id="signoutBtn" class="signout-btn">Sign Out</button>
+            </div>
+            
+            <div class="help-request-section">
+                <h3>Need Help? Record Your Request</h3>
+                <p>Press and hold the button below to record your voice message in any language:</p>
+                
+                <div class="voice-recorder">
+                    <button id="recordBtn" class="record-btn">
+                        🎤 Hold to Record
+                    </button>
+                    <div id="recordingStatus" class="recording-status"></div>
+                </div>
+                
+                <div id="audioPreview" class="audio-preview hidden">
+                    <audio id="audioPlayer" controls></audio>
+                    <button id="sendRequestBtn" class="send-btn">Send Help Request</button>
+                    <button id="retryRecordBtn" class="retry-btn">Record Again</button>
+                </div>
+            </div>
+            
+            <div class="my-requests-section">
+                <h3>My Active Requests</h3>
+                <div id="elderRequests" class="requests-list">
+                    <!-- Requests will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Helper Dashboard -->
+        <div class="dashboard helper-dashboard hidden" id="helperDashboard">
+            <div class="dashboard-header">
+                <h2>🤝 Helper Dashboard</h2>
+                <div class="helper-stats">
+                    <span>Reward Points: <span id="rewardPoints">0</span></span>
+                    <button id="signoutBtnHelper" class="signout-btn">Sign Out</button>
+                </div>
+            </div>
+            
+            <div class="help-requests-section">
+                <h3>Nearby Help Requests</h3>
+                <button id="refreshRequestsBtn" class="refresh-btn">🔄 Refresh Requests</button>
+                <div id="helpRequests" class="requests-list">
+                    <!-- Requests will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Processing...</p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

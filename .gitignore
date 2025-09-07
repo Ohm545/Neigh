@@ -1,0 +1,35 @@
+# ---------------------
+# Go related
+# ---------------------
+/bin/
+/build/
+/dist/
+/out/
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace files
+go.work
+go.work.sum
+
+# ---------------------
+# Environment / Config
+# ---------------------
+.env
+configs/*.json
+*.local
+
+# ---------------------
+# OS / Editor junk
+# ---------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
